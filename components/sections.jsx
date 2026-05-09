@@ -196,7 +196,7 @@ const TIMELINE = [
     date: 'Jul 2018 — Jul 2022',
     title: 'B.Tech, Electronics & Communication Engineering',
     org: 'Maharshi Dayanand University, Rohtak · CGPA 9.54/10',
-    body: ['Foundation in signals, hardware, math — left circuits, kept the wiring metaphor.']
+    body: ['Foundation in signals, hardware, math, and 01110011 01101111 01100110 01110100 01110111 01100001 01110010 01100101.']
   }
 ];
 

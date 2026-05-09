@@ -30,9 +30,9 @@ const PROJECTS = [
     stack: ['Next.js', 'Node', 'Express', 'MongoDB', 'Razorpay', 'Cloudinary', 'Docker'],
     deps: ['dauth'],
     previews: [
-      { id: 'po-home', label: 'storefront' },
-      { id: 'po-product', label: 'product · variants' },
-      { id: 'po-admin', label: 'admin · audit log' }
+      { id: 'po-home',    label: 'storefront',         src: 'assets/projects/plantonline-home.png' },
+      { id: 'po-product', label: 'product · variants', src: 'assets/projects/plantonline-product.png' },
+      { id: 'po-admin',   label: 'admin · audit log',  src: 'assets/projects/plantonline-admin.png' }
     ]
   },
   {
@@ -55,9 +55,9 @@ const PROJECTS = [
     stack: ['React (Vite)', 'Express', 'MongoDB', 'Passport', 'Redis', 'Bull', 'Docker'],
     deps: ['dauth'],
     previews: [
-      { id: 'bevarc-day', label: 'home · day' },
-      { id: 'bevarc-night', label: 'home · night' },
-      { id: 'bevarc-admin', label: 'admin panel' }
+      { id: 'bevarc-day',   label: 'home · day',   src: 'assets/projects/bevarc-day.png' },
+      { id: 'bevarc-night', label: 'home · night', src: 'assets/projects/bevarc-night.png' },
+      { id: 'bevarc-admin', label: 'admin panel',  src: 'assets/projects/bevarc-admin.png' }
     ]
   },
   {
@@ -80,9 +80,9 @@ const PROJECTS = [
     stack: ['Express', 'MySQL', 'Sequelize', 'Socket.io', 'Redis', 'React'],
     deps: ['dauth'],
     previews: [
-      { id: 'karkon-board', label: 'kanban · sprint' },
-      { id: 'karkon-realtime', label: 'real-time msgs' },
-      { id: 'karkon-multi', label: 'multi-org · theme' }
+      { id: 'karkon-board',    label: 'kanban · sprint',    src: 'assets/projects/karkon-board.png' },
+      { id: 'karkon-realtime', label: 'real-time msgs',     src: 'assets/projects/karkon-realtime.png' },
+      { id: 'karkon-multi',    label: 'multi-org · theme',  src: 'assets/projects/karkon-multi.png' }
     ]
   },
   {
@@ -104,8 +104,8 @@ const PROJECTS = [
     stack: ['React Native', 'Kotlin', 'NestJS', 'Nuxt', 'PostgreSQL', 'TypeORM', 'FCM', 'Docker'],
     deps: [],
     previews: [
-      { id: 'mdm-agent', label: 'device agent · RN' },
-      { id: 'mdm-admin', label: 'admin dashboard' }
+      { id: 'mdm-agent', label: 'device agent · RN', src: 'assets/projects/mdm-agent.png' },
+      { id: 'mdm-admin', label: 'admin dashboard',   src: 'assets/projects/mdm-admin.png' }
     ]
   },
   {
@@ -126,13 +126,51 @@ const PROJECTS = [
     stack: ['React', 'React Native', 'Redux', 'Node', 'Azure', 'MSSQL', 'GraphQL', 'Docker'],
     deps: [],
     previews: [
-      { id: 'health-app', label: 'patient app' },
-      { id: 'health-admin', label: 'clinician view' }
+      { id: 'health-app',   label: 'patient app',    src: 'assets/projects/health-app.png' },
+      { id: 'health-admin', label: 'clinician view', src: 'assets/projects/health-admin.png' }
     ]
   }
 ];
 
-function ProjectCard({ p, refMap }) {
+function Lightbox({ images, index, onClose, onNav }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowLeft') onNav(-1);
+      if (e.key === 'ArrowRight') onNav(1);
+    };
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [onClose, onNav]);
+
+  if (!images.length) return null;
+  const cur = images[index];
+
+  return (
+    <div className="lb-overlay" onClick={onClose}>
+      <div className="lb-bar">
+        <span className="lb-meta">{cur.label} · {index + 1}/{images.length}</span>
+        <button className="lb-x" onClick={onClose}>esc ✕</button>
+      </div>
+      <button className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); onNav(-1); }}>‹</button>
+      <div className="lb-stage" onClick={(e) => e.stopPropagation()}>
+        <img src={cur.src} alt={cur.label} />
+      </div>
+      <button className="lb-nav lb-next" onClick={(e) => { e.stopPropagation(); onNav(1); }}>›</button>
+      <div className="lb-dots" onClick={(e) => e.stopPropagation()}>
+        {images.map((_, i) => (
+          <span key={i} className={`lb-dot ${i === index ? 'on' : ''}`} onClick={() => onNav(i - index)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({ p, refMap, onOpenLightbox }) {
   return (
     <div
       ref={(el) => (refMap.current[p.id] = el)}
@@ -158,14 +196,22 @@ function ProjectCard({ p, refMap }) {
       </div>
       {p.previews && p.previews.length > 0 && (
         <div className="proj-previews">
-          {p.previews.map(pr => (
-            <image-slot
+          {p.previews.map((pr, idx) => (
+            <div
               key={pr.id}
-              id={pr.id}
-              shape="rounded"
-              radius="3"
-              placeholder={pr.label}
-            />
+              className="proj-prev"
+              onClick={() => onOpenLightbox(p.id, idx)}
+              title="click to expand"
+            >
+              <img
+                src={pr.src}
+                alt={pr.label}
+                loading="lazy"
+                onError={(e) => { e.currentTarget.classList.add('img-missing'); }}
+              />
+              <span className="proj-prev-label">{pr.label}</span>
+              <span className="proj-prev-expand">⛶</span>
+            </div>
           ))}
         </div>
       )}
@@ -299,6 +345,14 @@ function ProjectsGrid({ accent }) {
   const refMap = useRef({});
   const sourceRef = useRef(null);
   const [pulseT, setPulseT] = useState(0);
+  const [lb, setLb] = useState(null); // {images, index}
+
+  const openLightbox = (projectId, startIdx) => {
+    const project = PROJECTS.find(p => p.id === projectId);
+    if (!project || !project.previews) return;
+    const images = project.previews.map(pr => ({ src: pr.src, label: pr.label }));
+    setLb({ images, index: Math.min(startIdx, images.length - 1) });
+  };
 
   useEffect(() => {
     let raf, last = performance.now();
@@ -318,9 +372,17 @@ function ProjectsGrid({ accent }) {
       <PCBOverlay refMap={refMap} sourceRef={sourceRef} accent={accent} pulseT={pulseT} />
       <div className="projects-grid">
         {PROJECTS.map(p => (
-          <ProjectCard key={p.id} p={p} refMap={refMap} />
+          <ProjectCard key={p.id} p={p} refMap={refMap} onOpenLightbox={openLightbox} />
         ))}
       </div>
+      {lb && (
+        <Lightbox
+          images={lb.images}
+          index={lb.index}
+          onClose={() => setLb(null)}
+          onNav={(d) => setLb(s => ({ ...s, index: (s.index + d + s.images.length) % s.images.length }))}
+        />
+      )}
     </div>
   );
 }
