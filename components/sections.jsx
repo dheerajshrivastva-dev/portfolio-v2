@@ -9,7 +9,7 @@ const { useState, useEffect } = React;
 
 function Hero() {
   const [typed, setTyped] = useState('');
-  const full = "dheeraj.kumar.shrivastva";
+  const full = "dheeraj.shrivastva";
   useEffect(() => {
     let i = 0;
     const t = setInterval(() => {

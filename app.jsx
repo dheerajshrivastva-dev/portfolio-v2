@@ -5,7 +5,7 @@
 const { useState, useEffect, useRef } = React;
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "accent": "#f0b400",
+  "accent": "#6dd47e",
   "spinSpeed": 1,
   "scanlines": true,
   "showAgent": true
@@ -143,7 +143,7 @@ function App() {
         <TweakColor
           label="Phosphor color"
           value={t.accent}
-          options={['#f0b400', '#6dd47e', '#67d4d4', '#e98c5a']}
+          options={['#6dd47e', '#f0b400', '#67d4d4', '#e98c5a']}
           onChange={(v) => setTweak('accent', v)}
         />
         <TweakSection label="Flywheel" />
