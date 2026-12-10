@@ -6,6 +6,7 @@ import { Navbar } from '@/components/sections/navbar'
 import { OpenSource } from '@/components/sections/open-source'
 import { Projects } from '@/components/sections/projects'
 import { Skills } from '@/components/sections/skills'
+import { Tools } from '@/components/sections/tools'
 import { profile } from '@/data/content'
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <OpenSource />
         <Skills />
         <Experience />
+        <Tools />
         <Contact />
       </main>
       <footer className="border-t">

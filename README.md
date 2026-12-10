@@ -24,6 +24,12 @@ Static site: run `npm run build` and serve the `dist/` folder. Everything in `pu
 
 All copy lives in `src/data/content.ts`. Components in `src/components/sections` only lay it out.
 
+## Toolbox carousel
+
+The Toolbox section (before Contact) is a carousel of monochrome logos from Simple Icons (CC0),
+built from every skill that has a logo in `src/lib/skill-icons.ts`, plus Stately (shown with the
+XState mark). Add a logo there to make a skill appear in the carousel.
+
 ## Project previews
 
 Previews are drawn SVG illustrations, not screenshots: `src/components/illustration.tsx`.
