@@ -21,12 +21,12 @@ export default function App() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-5 sm:px-8 [&>section+section]:border-t">
         <Hero />
+        <Tools />
         <Featured />
         <Projects />
         <OpenSource />
         <Skills />
         <Experience />
-        <Tools />
         <Contact />
       </main>
       <footer className="border-t">
