@@ -424,6 +424,15 @@ body {
   color: var(--accent);
 }
 .proj .bullets li b { color: var(--text); font-weight: 500; }
+.proj .case-study { margin: 0 0 16px; border-top: 1px dashed var(--border-2); padding-top: 10px; }
+.proj .case-study summary { cursor: pointer; font-size: 12px; color: var(--accent); list-style: none; }
+.proj .case-study summary::-webkit-details-marker { display: none; }
+.proj .case-study summary::before { content: '▸ '; }
+.proj .case-study[open] summary::before { content: '▾ '; }
+.proj .case-study .case-row { margin-top: 12px; }
+.proj .case-study .case-k { font-size: 11px; color: var(--muted); text-transform: lowercase; margin-bottom: 4px; }
+.proj .case-study .case-k::before { content: '// '; }
+.proj .case-study p { margin: 0; font-size: 12.5px; }
 .proj .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .proj-previews {
   display: grid;

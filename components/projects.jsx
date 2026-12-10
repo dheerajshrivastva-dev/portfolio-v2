@@ -10,8 +10,43 @@ const { useState, useEffect, useRef, useLayoutEffect } = React;
 
 const PROJECTS = [
   {
-    id: 'plantonline',
+    id: 'bmd24',
     code: 'P01',
+    name: 'BookMyDay (BMD24)',
+    role: 'Sole engineer · Full-stack',
+    org: 'Decor & event booking marketplace',
+    period: 'Aug 2026 — present',
+    status: 'live',
+    statusLabel: 'live · bmd24.com',
+    href: 'https://bmd24.com',
+    blurb: 'Decor and event booking marketplace, built as the sole engineer: NestJS API, Expo/React Native customer and partner apps, a React (Refine, Mantine) admin console, and a marketing site on Cloudflare Workers. About 6 repos and 1,800+ commits since Aug 2026.',
+    bullets: [
+      ['Razorpay payments · webhooks, instalments, wallet & ledger, refunds, disputes'],
+      ['GST invoice PDFs · pincode coverage · time-slot booking'],
+      ['Chat-based event planner · SQL ranking + optional LLM understanding'],
+      ['GitHub Actions → GHCR → Coolify on a VPS · Cloudflare Tunnel only'],
+      ['460+ backend test files · k6 + Go load-testing tool']
+    ],
+    stack: ['NestJS 11', 'TypeScript', 'TypeORM', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.IO', 'Expo', 'React Native', 'Refine', 'Mantine', 'Cloudflare Workers', 'Razorpay', 'Docker'],
+    deps: [],
+    caseStudy: [
+      ['Problem', 'Customers booking decor and events need to see what is offered in their area, pick an available date and time slot, pay online, and follow the booking. The business needs partners to receive and complete the jobs, and staff to run the catalogue, orders and money in one place.'],
+      ['My role', 'Sole engineer, Aug 2026 to present: the NestJS API, the Expo/React Native customer and partner apps, the React (Refine, Mantine) admin console and the marketing site on Cloudflare Workers. About 6 repos and 1,800+ commits.'],
+      ['Architecture', 'NestJS 11 and TypeScript with TypeORM on PostgreSQL; Redis and BullMQ for background jobs; Socket.IO for real-time updates. Razorpay payments with webhooks, instalments, a wallet and ledger, refunds and disputes. GST invoice PDFs, pincode coverage and time-slot booking.'],
+      ['Key decisions', 'The chat-based event planner ranks with rule-based SQL; LLM-assisted understanding is optional and only extracts structured JSON through an OpenAI-compatible provider. Budgets are a firm limit with a labelled 25% allowance. Production moved from AWS to a VPS: GitHub Actions builds Docker images to GHCR and deploys to Coolify over Tailscale, then checks a health endpoint after each release. Traffic reaches the server only through a Cloudflare Tunnel, and a CLI provisions the server from YAML and encrypted secrets.'],
+      ['Result', 'Live at bmd24.com. 460+ backend test files, including integration tests against real Postgres and Redis in CI, plus a k6 and Go load-testing tool.']
+    ],
+    // TODO screenshots: add these files to assets/projects/ (missing files show a labelled placeholder)
+    previews: [
+      { id: 'bmd24-home',    label: 'customer app · home',  src: 'assets/projects/bmd24-home.png' },
+      { id: 'bmd24-booking', label: 'booking flow',         src: 'assets/projects/bmd24-booking.png' },
+      { id: 'bmd24-admin',   label: 'admin dashboard',      src: 'assets/projects/bmd24-admin.png' },
+      { id: 'bmd24-planner', label: 'planner chat',         src: 'assets/projects/bmd24-planner.png' }
+    ]
+  },
+  {
+    id: 'plantonline',
+    code: 'P02',
     name: 'Ganga Nursary Online',
     role: 'Full-stack · Architecture lead',
     org: 'Plant e-commerce · multi-vendor',
@@ -37,7 +72,7 @@ const PROJECTS = [
   },
   {
     id: 'bevarc',
-    code: 'P02',
+    code: 'P03',
     name: 'Bevarc',
     role: 'Full-stack · Backend architect · DevOps',
     org: 'Architecture Service Platform',
@@ -62,7 +97,7 @@ const PROJECTS = [
   },
   {
     id: 'karkon',
-    code: 'P03',
+    code: 'P04',
     name: 'Karkon',
     role: 'Full-stack · SaaS architect',
     org: 'Multi-tenant PM SaaS · Jira-inspired',
@@ -87,7 +122,7 @@ const PROJECTS = [
   },
   {
     id: 'mdm',
-    code: 'P04',
+    code: 'P05',
     name: 'Enterprise MDM Platform',
     role: 'Full-stack systems · Architecture lead',
     org: 'Mobile Device Management',
@@ -110,7 +145,7 @@ const PROJECTS = [
   },
   {
     id: 'health',
-    code: 'P05',
+    code: 'P06',
     name: 'Health & Wellness Platform',
     role: 'Lead frontend',
     org: 'IESoft Technologies',
@@ -194,6 +229,17 @@ function ProjectCard({ p, refMap, onOpenLightbox }) {
       <div className="chips">
         {p.stack.map(s => <span key={s} className="chip">{s}</span>)}
       </div>
+      {p.caseStudy && (
+        <details className="case-study">
+          <summary>case study</summary>
+          {p.caseStudy.map(([k, v]) => (
+            <div key={k} className="case-row">
+              <div className="case-k">{k}</div>
+              <p>{v}</p>
+            </div>
+          ))}
+        </details>
+      )}
       {p.previews && p.previews.length > 0 && (
         <div className="proj-previews">
           {p.previews.map((pr, idx) => (
