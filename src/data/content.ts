@@ -298,6 +298,18 @@ export const skills = [
 export const experience = [
   {
     current: true,
+    date: 'Aug 2023 — present',
+    title: 'Freelance Full-Stack Developer',
+    org: 'Independent client projects · Remote',
+    points: [
+      'Delivered client products end to end, from architecture to deployment: Bevarc (2023), an enterprise MDM platform (2025) and BookMyDay (2026).',
+      'Sole engineer on BookMyDay (BMD24): NestJS API, Expo/React Native customer and partner apps, React admin console, Cloudflare Workers marketing site.',
+      'Own the delivery chain: Docker, GitHub Actions CI/CD, Coolify on a VPS behind a Cloudflare Tunnel, Expo EAS builds.',
+      'Building the backend and CI/CD for a confidential e-commerce marketplace.',
+    ],
+  },
+  {
+    current: true,
     date: 'Dec 2022 — present',
     title: 'Software Engineer',
     org: 'IESoft Technologies · Remote',
@@ -308,7 +320,6 @@ export const experience = [
       'GitHub Actions CI/CD · Docker deploys.',
       'AWS (S3, Lambda, Amplify) + Zoho CRM automation.',
       'Mentor junior devs through code review.',
-      'Now also building the microservice backend for the same project in Node.js and GraphQL.',
     ],
   },
   {
@@ -331,6 +342,6 @@ export const experience = [
 
 export const now = [
   { k: 'Building', v: 'BookMyDay (BMD24) — decor & event booking marketplace', note: 'sole engineer · nestjs · expo · live at bmd24.com' },
-  { k: 'Backend & DevOps', v: 'An e-commerce marketplace (confidential)', note: 'backend & devops engineer · hostinger · coolify' },
-  { k: 'At IESoft', v: 'Microservice backend for the same project', note: 'node.js · graphql' },
+  { k: 'Backend & DevOps', v: 'An e-commerce marketplace (confidential)', note: 'backend & ci/cd · nestjs · hostinger · coolify' },
+  { k: 'At IESoft', v: 'Backend APIs across a multi-service microservices architecture', note: 'node.js · express · graphql' },
 ]

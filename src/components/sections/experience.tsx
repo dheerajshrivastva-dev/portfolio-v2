@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 
 export function Experience() {
   return (
-    <Section id="experience" eyebrow="Experience" title="4.5 years, one employer, compounding">
+    <Section id="experience" eyebrow="Experience" title="4.5 years at IESoft, freelance since 2023">
       <ol className="relative space-y-10 border-l pl-6 sm:pl-8">
         {experience.map((e) => (
           <li key={e.date} className="relative">
