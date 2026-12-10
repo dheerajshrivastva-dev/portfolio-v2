@@ -13,22 +13,27 @@ const STACK = [
   { id: 'react',    name: 'React / Next.js',     short: 'RX',  ring: 0, group: 'frontend' },
   { id: 'rn',       name: 'React Native',        short: 'RN',  ring: 0, group: 'frontend' },
   { id: 'ts',       name: 'TypeScript',          short: 'TS',  ring: 0, group: 'frontend' },
+  { id: 'expo',     name: 'Expo',                short: 'EX',  ring: 0, group: 'frontend' },
   { id: 'ai',       name: 'Claude / Cursor',     short: 'AI',  ring: 0, group: 'ai' },
   { id: 'node',     name: 'Node / Express',      short: 'JS',  ring: 1, group: 'backend' },
+  { id: 'nest',     name: 'NestJS',              short: 'NS',  ring: 1, group: 'backend' },
+  { id: 'bull',     name: 'BullMQ',              short: 'BQ',  ring: 1, group: 'backend' },
   { id: 'gql',      name: 'GraphQL',             short: 'GQ',  ring: 1, group: 'backend' },
   { id: 'sock',     name: 'Socket.io',           short: 'WS',  ring: 1, group: 'backend' },
   { id: 'mongo',    name: 'MongoDB',             short: 'MG',  ring: 2, group: 'data' },
   { id: 'pg',       name: 'PostgreSQL',          short: 'PG',  ring: 2, group: 'data' },
   { id: 'redis',    name: 'Redis',               short: 'RD',  ring: 2, group: 'data' },
   { id: 'docker',   name: 'Docker',              short: 'DK',  ring: 2, group: 'infra' },
-  { id: 'aws',      name: 'AWS',                 short: 'AW',  ring: 2, group: 'infra' }
+  { id: 'aws',      name: 'AWS',                 short: 'AW',  ring: 2, group: 'infra' },
+  { id: 'cf',       name: 'Cloudflare',          short: 'CF',  ring: 2, group: 'infra' }
 ];
 
 // constellation links — items that frequently appear together
 const LINKS = [
   ['react', 'ts'], ['react', 'rn'], ['node', 'ts'], ['node', 'gql'],
   ['node', 'mongo'], ['node', 'pg'], ['node', 'redis'], ['node', 'sock'],
-  ['docker', 'aws'], ['ai', 'react'], ['ai', 'node']
+  ['docker', 'aws'], ['ai', 'react'], ['ai', 'node'],
+  ['rn', 'expo'], ['nest', 'ts'], ['nest', 'pg'], ['bull', 'redis'], ['docker', 'cf']
 ];
 
 function Flywheel({ speed = 1, accent = '#f0b400' }) {

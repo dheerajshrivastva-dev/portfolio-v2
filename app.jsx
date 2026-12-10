@@ -91,23 +91,28 @@ function App() {
               <div className="legend">
                 <div className="legend-item">
                   <span className="sw" /> <span className="nm">r0 · ui layer</span>
-                  <span className="ct">React · Next · RN · TS · AI</span>
+                  <span className="ct">React · Next · RN · Expo · TS · AI</span>
                 </div>
                 <div className="legend-item">
                   <span className="sw" style={{background:'var(--signal-1)', boxShadow:'0 0 6px var(--signal-1)'}}/>
                   <span className="nm">r1 · logic layer</span>
-                  <span className="ct">Node · GraphQL · Sockets</span>
+                  <span className="ct">Node · NestJS · GraphQL · Sockets · BullMQ</span>
                 </div>
                 <div className="legend-item">
                   <span className="sw" style={{background:'var(--signal-2)', boxShadow:'0 0 6px var(--signal-2)'}}/>
                   <span className="nm">r2 · infra layer</span>
-                  <span className="ct">Mongo · PG · Redis · Docker · AWS</span>
+                  <span className="ct">Mongo · PG · Redis · Docker · AWS · Cloudflare</span>
                 </div>
                 <div className="legend-item">
                   <span className="sw" style={{background:'transparent', border:'1px solid var(--accent)', boxShadow:'none'}}/>
                   <span className="nm">↻ orbit</span>
                   <span className="ct">drag to spin · hover for detail</span>
                 </div>
+              </div>
+              <div className="chips" style={{marginTop: 20}} aria-label="More tools I use">
+                {['NestJS', 'TypeORM', 'PostgreSQL', 'Redis', 'BullMQ', 'Socket.IO', 'Expo',
+                  'Cloudflare (Workers, R2, Tunnels)', 'Docker', 'GitHub Actions CI/CD', 'Coolify', 'k6'
+                ].map(s => <span key={s} className="chip">{s}</span>)}
               </div>
             </div>
           </div>
