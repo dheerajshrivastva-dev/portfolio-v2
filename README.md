@@ -27,7 +27,7 @@ All copy lives in `src/data/content.ts`. Components in `src/components/sections`
 ## Skill logos
 
 Monochrome logos from Simple Icons (CC0), mapped by skill name in
-`src/components/ui/skill-icon.tsx`. Names without a logo (AWS, Azure, Slack, MSSQL,
+`src/lib/skill-icons.ts`. Names without a logo (AWS, Azure, Slack, MSSQL,
 VS Code, Antigravity, Agile, ...) show as text.
 
 ## Project previews
