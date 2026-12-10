@@ -7,15 +7,16 @@
   <meta name="description" content="Dheeraj Shrivastva — Full-stack developer, 4.5 years (React, React Native, Next.js, Node.js, NestJS). Built BookMyDay (BMD24) as sole engineer. Author of the d-auth npm package. Projects: Bevarc, Karkon, Plantonline, Enterprise MDM." />
   <meta name="author" content="Dheeraj Kumar Shrivastva" />
   <meta name="keywords" content="Dheeraj Shrivastva, full-stack developer, MERN, React, Next.js, Node.js, React Native, NestJS, TypeORM, PostgreSQL, Redis, BullMQ, Socket.IO, Expo, Cloudflare Workers, Cloudflare R2, Cloudflare Tunnel, Docker, GitHub Actions, Coolify, k6, BookMyDay, BMD24, d-auth, AI agents, Claude, Cursor, portfolio, India" />
-  <meta name="theme-color" content="#0a0c0a" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
   <link rel="canonical" href="https://dheeraj.shrivastva.cloud/" />
 
   <!-- favicons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
-  <link rel="shortcut icon" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png" />
+  <link rel="shortcut icon" href="/assets/favicon-32.png" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -48,23 +49,19 @@
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="portfolio.css" />
+  <script>
+    // apply the saved or system theme before first paint
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div id="root"></div>
-
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-
-  <script type="text/babel" data-presets="env,react" src="tweaks-panel.jsx"></script>
-  <script type="text/babel" data-presets="env,react" src="components/agent.jsx"></script>
-  <script type="text/babel" data-presets="env,react" src="components/flywheel.jsx"></script>
-  <script type="text/babel" data-presets="env,react" src="components/projects.jsx"></script>
-  <script type="text/babel" data-presets="env,react" src="components/sections.jsx"></script>
-  <script type="text/babel" data-presets="env,react" src="app.jsx"></script>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
