@@ -21,7 +21,7 @@ export const profile = {
 
 export const stats = [
   { value: '4.5', unit: 'yrs', label: 'production experience' },
-  { value: '1k+', unit: 'DAU', label: 'platform served' },
+  { value: '1k+', unit: 'DAU', label: 'health platform (IESoft)' },
   { value: '1', unit: 'npm pkg', label: 'published & maintained' },
   { value: '9.54', unit: '/10', label: 'B.Tech CGPA · ECE' },
 ]
@@ -123,7 +123,7 @@ export const projects: Project[] = [
   {
     id: 'plantonline',
     hue: 145,
-    name: 'Ganga Nursary Online',
+    name: 'Ganga Nursery Online',
     role: 'Full-stack · Architecture lead',
     org: 'Plant e-commerce · multi-vendor',
     period: '2025 — in dev',
@@ -152,7 +152,7 @@ export const projects: Project[] = [
     name: 'Bevarc',
     role: 'Full-stack · Backend architect · DevOps',
     org: 'Architecture service platform',
-    period: '2024 — present',
+    period: '2023 — present',
     status: 'Live',
     href: 'https://bevarc.com',
     blurb:
@@ -202,7 +202,7 @@ export const projects: Project[] = [
     name: 'Enterprise MDM Platform',
     role: 'Full-stack systems · Architecture lead',
     org: 'Mobile device management',
-    period: '2024 — present',
+    period: '2025',
     status: 'Shipped · enterprise',
     blurb:
       'Device-side RN agent + NestJS + Nuxt admin dashboard. Secure provisioning, event-driven messaging for emails / notifications / FCM, role-scoped admin control, sync-health tracking.',
@@ -272,7 +272,7 @@ export const dAuth = {
 export const skills = [
   {
     group: 'Frontend & mobile',
-    items: ['React', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Redux', 'Nuxt'],
+    items: ['React', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Redux', 'Nuxt', 'Kotlin'],
   },
   {
     group: 'Backend',
