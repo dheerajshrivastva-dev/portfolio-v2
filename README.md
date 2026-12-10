@@ -39,7 +39,8 @@ To add a preview, add a scene to `scenes` and reference it from the project's `p
 
 ## Resume
 
-Add the resume as `public/Dheeraj_Shrivastva_Resume.pdf`; every "Download resume" button links to it.
+`public/Dheeraj_Shrivastva_Resume.pdf` is the resume; every "Download resume" button links to it.
+To update it, replace that file and keep the same name.
 
 ## BookMyDay screenshots
 
