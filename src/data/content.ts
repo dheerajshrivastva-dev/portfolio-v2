@@ -28,9 +28,7 @@ export const stats = [
 
 export type ArtKind =
   | 'bmd-home' | 'bmd-booking' | 'bmd-admin' | 'bmd-planner'
-  | 'storefront' | 'product' | 'audit'
   | 'landing-light' | 'landing-dark' | 'cms'
-  | 'kanban' | 'chat' | 'themes'
   | 'device' | 'fleet'
   | 'wellness' | 'clinician'
 
@@ -125,32 +123,6 @@ export const featured = {
 
 export const projects: Project[] = [
   {
-    id: 'plantonline',
-    hue: 145,
-    name: 'Ganga Nursery Online',
-    role: 'Full-stack · Architecture lead',
-    org: 'Plant e-commerce · multi-vendor',
-    period: '2025 — in dev',
-    status: 'In dev · live preview',
-    href: 'https://dev.plantonline.in',
-    blurb:
-      'Plant nursery e-commerce — 500+ varieties across plants, seeds, planters, fertilizers. Multi-vendor product listings with variants, full order pipeline, Razorpay checkout, and an audit-logged admin panel.',
-    highlights: [
-      'Multi-vendor catalog with variant-level inventory',
-      'Razorpay payments + full order/refund/return APIs',
-      'Audit log layer across admin actions · traceable changes',
-      'Next.js storefront · Cloudinary media · SEO-tuned',
-      'Customer orders, gift flow, free-delivery threshold logic',
-    ],
-    stack: ['Next.js', 'Node', 'Express', 'MongoDB', 'Razorpay', 'Cloudinary', 'Docker'],
-    usesDAuth: true,
-    previews: [
-      { art: 'storefront', label: 'Storefront' },
-      { art: 'product', label: 'Product · variants' },
-      { art: 'audit', label: 'Admin · audit log' },
-    ],
-  },
-  {
     id: 'bevarc',
     hue: 45,
     name: 'Bevarc',
@@ -173,31 +145,6 @@ export const projects: Project[] = [
       { art: 'landing-light', label: 'Home · day' },
       { art: 'landing-dark', label: 'Home · night' },
       { art: 'cms', label: 'Admin panel' },
-    ],
-  },
-  {
-    id: 'karkon',
-    hue: 255,
-    name: 'Karkon',
-    role: 'Full-stack · SaaS architect',
-    org: 'Multi-tenant PM SaaS · Jira-inspired',
-    period: '2024 — present',
-    status: 'Live',
-    href: 'https://karkon.bevarc.com',
-    blurb:
-      'Multi-tenant task management SaaS with real-time collab, kanban DnD, multi-org/lang/theme, and centralized auth. Built for org-level tracking with subscription hooks ready.',
-    highlights: [
-      'Real-time comments + presence (Socket.io + Redis pub/sub)',
-      'Tenant isolation · multi-org RBAC · sprint workflow',
-      'Kanban board with DnD, rich editor, link/media previews',
-      'Multi-language + multi-theme out of the box',
-    ],
-    stack: ['Express', 'MySQL', 'Sequelize', 'Socket.io', 'Redis', 'React'],
-    usesDAuth: true,
-    previews: [
-      { art: 'kanban', label: 'Kanban · sprint' },
-      { art: 'chat', label: 'Real-time messages' },
-      { art: 'themes', label: 'Multi-org · theme' },
     ],
   },
   {
@@ -246,6 +193,20 @@ export const projects: Project[] = [
 ]
 
 export const archive = [
+  {
+    name: 'Ganga Nursery Online',
+    period: '2025',
+    blurb: 'Multi-vendor plant e-commerce with variant-level inventory, Razorpay checkout, order/refund/return APIs and an audit-logged admin panel',
+    stack: 'Next.js · Node · Express · MongoDB · Razorpay · Cloudinary · Docker',
+    status: 'Offline',
+  },
+  {
+    name: 'Karkon',
+    period: '2024',
+    blurb: 'Multi-tenant task management SaaS: kanban, sprints, real-time comments and presence (Socket.io + Redis), multi-org RBAC',
+    stack: 'Express · MySQL · Sequelize · Socket.io · Redis · React',
+    status: 'Offline',
+  },
   {
     name: 'SKYD Portal',
     period: 'Jan — Aug 2024',
