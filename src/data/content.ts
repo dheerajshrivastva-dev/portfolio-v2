@@ -234,7 +234,6 @@ export const dAuth = {
   stack: ['Node.js', 'Express', 'Passport.js', 'JWT', 'OAuth 2.0', 'MongoDB', 'RBAC'],
 }
 
-// Logos for these names live in src/components/ui/skill-icon.tsx; names without one show as text.
 export const skills = [
   {
     group: 'Frontend & mobile',
