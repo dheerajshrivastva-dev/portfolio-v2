@@ -34,8 +34,11 @@ export type ArtKind =
   | 'device' | 'fleet'
   | 'wellness' | 'clinician'
 
-// Previews are drawn illustrations (src/components/illustration.tsx), not screenshots
-export type Preview = { art: ArtKind; label: string }
+// A preview is either a drawn illustration (src/components/illustration.tsx)
+// or a real screenshot from public/; a screenshot tile hides itself if the file is missing.
+export type Preview =
+  | { art: ArtKind; label: string }
+  | { src: string; alt: string; label: string }
 
 export type Project = {
   id: string
@@ -112,10 +115,10 @@ export const featured = {
     },
   ],
   previews: [
-    { art: 'bmd-home', label: 'Customer app · home' },
-    { art: 'bmd-booking', label: 'Booking flow' },
-    { art: 'bmd-admin', label: 'Admin dashboard' },
-    { art: 'bmd-planner', label: 'Planner chat' },
+    { src: '/images/bmd24/home.png', label: 'Customer app · home', alt: 'BookMyDay customer app home screen with occasion categories and featured decor' },
+    { src: '/images/bmd24/booking.png', label: 'Booking flow', alt: 'BookMyDay booking flow with date and time-slot selection' },
+    { src: '/images/bmd24/admin.png', label: 'Admin dashboard', alt: 'BookMyDay admin console dashboard' },
+    { src: '/images/bmd24/planner.png', label: 'Planner chat', alt: 'BookMyDay chat-based event planner suggesting decor within a budget' },
   ] as Preview[],
 }
 

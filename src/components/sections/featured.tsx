@@ -9,7 +9,7 @@ export function Featured() {
   return (
     <Section id="work" eyebrow="Featured work" title="Case study: BookMyDay (BMD24)">
       <article className="overflow-hidden rounded-2xl border bg-card">
-        <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:[&:not(:has([data-shot]))]:grid-cols-1">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <StatusBadge>{f.status}</StatusBadge>
