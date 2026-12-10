@@ -16,7 +16,7 @@ export function Contact() {
         <ButtonLink href={`mailto:${profile.email}`}>
           <Mail /> {profile.email}
         </ButtonLink>
-        <ButtonLink href={profile.resume} download="dheeraj_shrivastva_resume.pdf" variant="outline">
+        <ButtonLink href={profile.resume} download="Dheeraj_Shrivastva_Resume.pdf" variant="outline">
           <Download /> Download resume
         </ButtonLink>
       </div>

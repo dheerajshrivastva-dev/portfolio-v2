@@ -11,7 +11,7 @@ export const profile = {
   email: 'mailtodheeraj2@gmail.com',
   phone: '+91 820 937 1420',
   phoneHref: 'tel:+918209371420',
-  resume: '/resume.pdf',
+  resume: '/Dheeraj_Shrivastva_Resume.pdf',
   links: {
     github: 'https://github.com/dheerajshrivastva-dev',
     linkedin: 'https://linkedin.com/in/dheeraj-shrivastva',

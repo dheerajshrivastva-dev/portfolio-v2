@@ -18,7 +18,7 @@ npm run preview  # serve dist/ locally
 ## Deploy
 
 Static site: run `npm run build` and serve the `dist/` folder. Everything in `public/`
-(`resume.pdf`, `robots.txt`, `sitemap.xml`, `assets/`) is copied to the site root.
+(`Dheeraj_Shrivastva_Resume.pdf`, `images/`, `robots.txt`, `sitemap.xml`, `assets/`) is copied to the site root.
 
 ## Editing content
 
@@ -33,4 +33,9 @@ To add a preview, add a scene to `scenes` and reference it from the project's `p
 
 ## Resume
 
-`public/resume.pdf` is a copy of the 2026 resume; replace it with the updated one.
+Add the resume as `public/Dheeraj_Shrivastva_Resume.pdf`; every "Download resume" button links to it.
+
+## BookMyDay screenshots
+
+Add `home.png`, `booking.png`, `admin.png` and `planner.png` to `public/images/bmd24/`
+(1600×1000 px, 16:10). A tile stays hidden until its file exists.

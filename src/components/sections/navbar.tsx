@@ -74,7 +74,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-1">
           <ThemeToggle />
-          <ButtonLink href={profile.resume} download="dheeraj_shrivastva_resume.pdf" size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href={profile.resume} download="Dheeraj_Shrivastva_Resume.pdf" size="sm" className="hidden sm:inline-flex">
             <Download /> Resume
           </ButtonLink>
           <button
@@ -101,7 +101,7 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <ButtonLink href={profile.resume} download="dheeraj_shrivastva_resume.pdf" className="w-full">
+          <ButtonLink href={profile.resume} download="Dheeraj_Shrivastva_Resume.pdf" className="w-full">
             <Download /> Download resume
           </ButtonLink>
         </div>

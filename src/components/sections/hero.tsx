@@ -23,7 +23,7 @@ export function Hero() {
         <ButtonLink href="#work">
           View BMD24 case study <ArrowRight />
         </ButtonLink>
-        <ButtonLink href={profile.resume} download="dheeraj_shrivastva_resume.pdf" variant="outline">
+        <ButtonLink href={profile.resume} download="Dheeraj_Shrivastva_Resume.pdf" variant="outline">
           <Download /> Download resume
         </ButtonLink>
         <ButtonLink href={`mailto:${profile.email}`} variant="outline">
