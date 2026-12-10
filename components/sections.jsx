@@ -43,8 +43,8 @@ function Hero() {
           ⌥ see hero project <span className="arr">→</span>
         </a>
         <a className="btn" href="#projects">all projects</a>
-        <a className="btn" href="assets/dheeraj_shrivastva_resume_2026.pdf" download>
-          ↓ resume.pdf
+        <a className="btn" href="/resume.pdf" download="dheeraj_shrivastva_resume.pdf">
+          ↓ download resume
         </a>
         <a className="btn" href="mailto:mailtodheeraj2@gmail.com">contact</a>
       </div>
@@ -126,7 +126,7 @@ function Feature() {
             </div>
 
             <div className="cta-row" style={{marginTop: 8}}>
-              <a className="btn primary" href="https://www.npmjs.com/" target="_blank" rel="noreferrer">
+              <a className="btn primary" href="https://www.npmjs.com/package/@dheerajshrivastva-dev/d-auth" target="_blank" rel="noreferrer">
                 npm <span className="arr">↗</span>
               </a>
               <a className="btn" href="https://github.com/dheerajshrivastva-dev" target="_blank" rel="noreferrer">
@@ -335,6 +335,12 @@ function Contact() {
           </a>
           <a className="btn" href="https://github.com/dheerajshrivastva-dev" target="_blank" rel="noreferrer">
             github · dheerajshrivastva-dev
+          </a>
+          <a className="btn" href="https://www.npmjs.com/~dheerajshrivastva-dev" target="_blank" rel="noreferrer">
+            npm · ~dheerajshrivastva-dev
+          </a>
+          <a className="btn" href="/resume.pdf" download="dheeraj_shrivastva_resume.pdf">
+            ↓ download resume
           </a>
           <a className="btn" href="tel:+918209371420">
             ☎ +91 820 937 1420
