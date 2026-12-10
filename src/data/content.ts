@@ -35,10 +35,11 @@ export type ArtKind =
   | 'wellness' | 'clinician'
 
 // A preview is either a drawn illustration (src/components/illustration.tsx)
-// or a real screenshot from public/; a screenshot tile hides itself if the file is missing.
+// or a real screenshot from public/. A screenshot tries src (WebP), then fallback (PNG),
+// and hides itself if neither file exists.
 export type Preview =
   | { art: ArtKind; label: string }
-  | { src: string; alt: string; label: string }
+  | { src: string; fallback?: string; alt: string; label: string }
 
 export type Project = {
   id: string
@@ -115,10 +116,10 @@ export const featured = {
     },
   ],
   previews: [
-    { src: '/images/bmd24/home.png', label: 'Customer app · home', alt: 'BookMyDay customer app home screen with occasion categories and featured decor' },
-    { src: '/images/bmd24/booking.png', label: 'Booking flow', alt: 'BookMyDay booking flow with date and time-slot selection' },
-    { src: '/images/bmd24/admin.png', label: 'Admin dashboard', alt: 'BookMyDay admin console dashboard' },
-    { src: '/images/bmd24/planner.png', label: 'Planner chat', alt: 'BookMyDay chat-based event planner suggesting decor within a budget' },
+    { src: '/images/bmd24/home.webp', fallback: '/images/bmd24/home.png', label: 'Customer app · home', alt: 'BookMyDay customer app home screen with occasion categories and featured decor' },
+    { src: '/images/bmd24/booking.webp', fallback: '/images/bmd24/booking.png', label: 'Booking flow', alt: 'BookMyDay booking flow with date and time-slot selection' },
+    { src: '/images/bmd24/admin.webp', fallback: '/images/bmd24/admin.png', label: 'Admin dashboard', alt: 'BookMyDay admin console dashboard' },
+    { src: '/images/bmd24/planner.webp', fallback: '/images/bmd24/planner.png', label: 'Planner chat', alt: 'BookMyDay chat-based event planner suggesting decor within a budget' },
   ] as Preview[],
 }
 

@@ -37,5 +37,5 @@ Add the resume as `public/Dheeraj_Shrivastva_Resume.pdf`; every "Download resume
 
 ## BookMyDay screenshots
 
-Add `home.png`, `booking.png`, `admin.png` and `planner.png` to `public/images/bmd24/`
-(1600×1000 px, 16:10). A tile stays hidden until its file exists.
+Add `home`, `booking`, `admin` and `planner` to `public/images/bmd24/` as `.webp` (preferred)
+or `.png`: 1600×1000 px (16:10), under 300 KB each. A tile stays hidden until its file exists.

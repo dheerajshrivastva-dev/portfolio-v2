@@ -15,6 +15,13 @@ export function Gallery({ previews, project, hue, className }: {
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState(0)
   const [missing, setMissing] = useState<ReadonlySet<string>>(new Set())
+  const [onFallback, setOnFallback] = useState<ReadonlySet<string>>(new Set())
+
+  // WebP first, then the PNG fallback, then hide the tile
+  const failed = (p: Extract<Preview, { src: string }>) => {
+    if (p.fallback && !onFallback.has(p.src)) setOnFallback((s) => new Set(s).add(p.src))
+    else setMissing((m) => new Set(m).add(p.src))
+  }
 
   // screenshot tiles whose file failed to load are hidden, and skipped in the lightbox
   const shown = previews.filter((p) => !missing.has(keyOf(p)))
@@ -30,11 +37,12 @@ export function Gallery({ previews, project, hue, className }: {
   const media = (p: Preview, large: boolean): ReactNode =>
     'src' in p ? (
       <img
-        src={p.src}
+        key={onFallback.has(p.src) ? 'fallback' : 'primary'}
+        src={onFallback.has(p.src) && p.fallback ? p.fallback : p.src}
         alt={p.alt}
         loading={large ? undefined : 'lazy'}
         decoding="async"
-        onError={() => setMissing((m) => new Set(m).add(p.src))}
+        onError={() => failed(p)}
         className={cn(
           'block w-full object-contain',
           large ? 'max-h-[78vh]' : 'aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.03]',
