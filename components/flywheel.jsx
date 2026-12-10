@@ -167,7 +167,7 @@ function Flywheel({ speed = 1, accent = '#f0b400' }) {
         </text>
         <text x={cx} y={cy + 16} textAnchor="middle"
               fill="var(--muted)" fontSize="10" fontFamily="var(--mono)">
-          v3.5
+          v4.5
         </text>
 
         {/* electrons */}

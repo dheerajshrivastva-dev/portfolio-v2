@@ -12,7 +12,7 @@ const AGENT_LINES = {
   feature: ["d-auth: solved auth, moved on.", "`npm i d-auth` — try it.", "passport + oauth + rbac, packaged."],
   flywheel:["these spin in my head simultaneously.", "drag the wheel. seriously, drag it.", "this is the stack he reaches for."],
   projects:["each box is shipped. not slideware.", "see the wires? d-auth feeds them.", "production. real users. live."],
-  timeline:["3.5y of compound interest.", "from intern to senior. linear.", "the company kept him. clue."],
+  timeline:["4.5y of compound interest.", "from intern to full-stack. linear.", "the company kept him. clue."],
   npm:     ["one package. published. maintained.", "open source > closed bragging."],
   now:     ["busy.exe is running.", "currently shipping. ping later.", "next.js 14 migration — in flight."],
   contact: ["you reached EOF.", "he checks email. mostly.", "tell him you saw the agent."]

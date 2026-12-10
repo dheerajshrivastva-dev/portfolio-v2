@@ -32,7 +32,7 @@ function Hero() {
         <span className="accent">{typed}</span><span className="cursor" />
       </h1>
       <p className="hero-sub">
-        Senior <b>full-stack engineer</b> · 3.5y in production · React, Next.js, Node, RN.
+        <b>Full-stack developer</b>, 4.5 years (React, React Native, Next.js, Node.js, NestJS).
         Published an NPM package (<span className="tk">d-auth</span>) that handles auth so other
         teams don't have to. Ship daily with <b>Claude + Cursor</b> as collaborators —
         agents are part of the toolchain, not a demo.
@@ -51,7 +51,7 @@ function Hero() {
 
       <div className="stats">
         <div className="stat">
-          <div className="v"><span className="accent">3.5</span> yrs</div>
+          <div className="v"><span className="accent">4.5</span> yrs</div>
           <div className="l">production exp</div>
         </div>
         <div className="stat">
@@ -207,7 +207,7 @@ function Timeline() {
         <span className="num">// 04</span>
         <span>timeline</span>
         <span className="rule" />
-        <span style={{color:'var(--muted)'}}>3.5+ years · 1 employer · compounding</span>
+        <span style={{color:'var(--muted)'}}>4.5 years · 1 employer · compounding</span>
       </div>
       <div className="timeline">
         {TIMELINE.map((t, i) => (
