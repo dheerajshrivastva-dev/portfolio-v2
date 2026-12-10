@@ -41,7 +41,7 @@ export function OpenSource() {
           <h3 className="text-lg font-semibold tracking-tight">Now</h3>
           <dl className="mt-4 space-y-4">
             {now.map((n) => (
-              <div key={n.k} className="grid grid-cols-[6rem_1fr] gap-3 text-sm">
+              <div key={n.v} className="grid grid-cols-[7.5rem_1fr] gap-3 text-sm">
                 <dt className="text-muted-foreground">{n.k}</dt>
                 <dd>
                   {n.v}

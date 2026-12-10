@@ -37,7 +37,7 @@ export function Featured() {
             </div>
           </div>
 
-          <Gallery previews={f.previews} project={f.name} className="grid-cols-2 content-start" />
+          <Gallery previews={f.previews} project={f.name} hue={f.hue} className="grid-cols-2 content-start" />
         </div>
 
         <div className="border-t">

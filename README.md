@@ -24,12 +24,13 @@ Static site: run `npm run build` and serve the `dist/` folder. Everything in `pu
 
 All copy lives in `src/data/content.ts`. Components in `src/components/sections` only lay it out.
 
-## Images still to add
+## Project previews
 
-Missing screenshots show a "Screenshot coming soon" placeholder.
+Previews are drawn SVG illustrations, not screenshots: `src/components/illustration.tsx`.
+Each project has its own hue (`hue` in `src/data/content.ts`) and each preview names a
+scene (`art`), so no two images are the same and they follow light/dark mode.
+To add a preview, add a scene to `scenes` and reference it from the project's `previews`.
 
-- BookMyDay: `public/assets/projects/bmd24-{home,booking,admin,planner}.png`
-  (customer app home, booking flow, admin dashboard, planner chat)
-- The other project images in `public/assets/projects/` are labelled placeholders; replace
-  them with real screenshots (16:10 works best).
-- `public/resume.pdf` is a copy of the 2026 resume; replace it with the updated one.
+## Resume
+
+`public/resume.pdf` is a copy of the 2026 resume; replace it with the updated one.

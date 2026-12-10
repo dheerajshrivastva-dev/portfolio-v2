@@ -33,6 +33,7 @@ function ProjectCard({ p, wide }: { p: Project; wide?: boolean }) {
         <Gallery
           previews={p.previews}
           project={p.name}
+          hue={p.hue}
           className={cn(p.previews.length >= 3 ? 'grid-cols-3' : 'grid-cols-2', 'content-start')}
         />
       </div>
@@ -58,7 +59,12 @@ function ProjectCard({ p, wide }: { p: Project; wide?: boolean }) {
 
 export function Projects() {
   return (
-    <Section id="projects" eyebrow="Projects" title="More things I've built">
+    <Section
+      id="projects"
+      eyebrow="Projects"
+      title="More things I've built"
+      intro="Previews are illustrations of each product's main screens, not screenshots."
+    >
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.id} p={p} wide={i === 0} />

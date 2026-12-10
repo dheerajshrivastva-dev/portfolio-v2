@@ -26,7 +26,16 @@ export const stats = [
   { value: '9.54', unit: '/10', label: 'B.Tech CGPA · ECE' },
 ]
 
-export type Preview = { src: string; label: string }
+export type ArtKind =
+  | 'bmd-home' | 'bmd-booking' | 'bmd-admin' | 'bmd-planner'
+  | 'storefront' | 'product' | 'audit'
+  | 'landing-light' | 'landing-dark' | 'cms'
+  | 'kanban' | 'chat' | 'themes'
+  | 'device' | 'fleet'
+  | 'wellness' | 'clinician'
+
+// Previews are drawn illustrations (src/components/illustration.tsx), not screenshots
+export type Preview = { art: ArtKind; label: string }
 
 export type Project = {
   id: string
@@ -40,6 +49,7 @@ export type Project = {
   highlights: string[]
   stack: string[]
   usesDAuth?: boolean
+  hue: number
   previews: Preview[]
 }
 
@@ -52,6 +62,7 @@ export const featured = {
   status: 'Live',
   href: 'https://bmd24.com',
   hrefLabel: 'bmd24.com',
+  hue: 300,
   blurb:
     'Decor and event booking marketplace, built as the sole engineer: NestJS API, Expo/React Native customer and partner apps, a React (Refine, Mantine) admin console, and a marketing site on Cloudflare Workers.',
   facts: [
@@ -100,18 +111,18 @@ export const featured = {
       ],
     },
   ],
-  // TODO screenshots: add these files to public/assets/projects/ (missing files show a labelled placeholder)
   previews: [
-    { src: '/assets/projects/bmd24-home.png', label: 'Customer app · home' },
-    { src: '/assets/projects/bmd24-booking.png', label: 'Booking flow' },
-    { src: '/assets/projects/bmd24-admin.png', label: 'Admin dashboard' },
-    { src: '/assets/projects/bmd24-planner.png', label: 'Planner chat' },
+    { art: 'bmd-home', label: 'Customer app · home' },
+    { art: 'bmd-booking', label: 'Booking flow' },
+    { art: 'bmd-admin', label: 'Admin dashboard' },
+    { art: 'bmd-planner', label: 'Planner chat' },
   ] as Preview[],
 }
 
 export const projects: Project[] = [
   {
     id: 'plantonline',
+    hue: 145,
     name: 'Ganga Nursary Online',
     role: 'Full-stack · Architecture lead',
     org: 'Plant e-commerce · multi-vendor',
@@ -130,13 +141,14 @@ export const projects: Project[] = [
     stack: ['Next.js', 'Node', 'Express', 'MongoDB', 'Razorpay', 'Cloudinary', 'Docker'],
     usesDAuth: true,
     previews: [
-      { src: '/assets/projects/plantonline-home.png', label: 'Storefront' },
-      { src: '/assets/projects/plantonline-product.png', label: 'Product · variants' },
-      { src: '/assets/projects/plantonline-admin.png', label: 'Admin · audit log' },
+      { art: 'storefront', label: 'Storefront' },
+      { art: 'product', label: 'Product · variants' },
+      { art: 'audit', label: 'Admin · audit log' },
     ],
   },
   {
     id: 'bevarc',
+    hue: 45,
     name: 'Bevarc',
     role: 'Full-stack · Backend architect · DevOps',
     org: 'Architecture service platform',
@@ -154,13 +166,14 @@ export const projects: Project[] = [
     stack: ['React (Vite)', 'Express', 'MongoDB', 'Passport', 'Redis', 'Bull', 'Docker'],
     usesDAuth: true,
     previews: [
-      { src: '/assets/projects/bevarc-day.png', label: 'Home · day' },
-      { src: '/assets/projects/bevarc-night.png', label: 'Home · night' },
-      { src: '/assets/projects/bevarc-admin.png', label: 'Admin panel' },
+      { art: 'landing-light', label: 'Home · day' },
+      { art: 'landing-dark', label: 'Home · night' },
+      { art: 'cms', label: 'Admin panel' },
     ],
   },
   {
     id: 'karkon',
+    hue: 255,
     name: 'Karkon',
     role: 'Full-stack · SaaS architect',
     org: 'Multi-tenant PM SaaS · Jira-inspired',
@@ -178,13 +191,14 @@ export const projects: Project[] = [
     stack: ['Express', 'MySQL', 'Sequelize', 'Socket.io', 'Redis', 'React'],
     usesDAuth: true,
     previews: [
-      { src: '/assets/projects/karkon-board.png', label: 'Kanban · sprint' },
-      { src: '/assets/projects/karkon-realtime.png', label: 'Real-time messages' },
-      { src: '/assets/projects/karkon-multi.png', label: 'Multi-org · theme' },
+      { art: 'kanban', label: 'Kanban · sprint' },
+      { art: 'chat', label: 'Real-time messages' },
+      { art: 'themes', label: 'Multi-org · theme' },
     ],
   },
   {
     id: 'mdm',
+    hue: 200,
     name: 'Enterprise MDM Platform',
     role: 'Full-stack systems · Architecture lead',
     org: 'Mobile device management',
@@ -200,12 +214,13 @@ export const projects: Project[] = [
     ],
     stack: ['React Native', 'Kotlin', 'NestJS', 'Nuxt', 'PostgreSQL', 'TypeORM', 'FCM', 'Docker'],
     previews: [
-      { src: '/assets/projects/mdm-agent.png', label: 'Device agent · RN' },
-      { src: '/assets/projects/mdm-admin.png', label: 'Admin dashboard' },
+      { art: 'device', label: 'Device agent · RN' },
+      { art: 'fleet', label: 'Admin dashboard' },
     ],
   },
   {
     id: 'health',
+    hue: 15,
     name: 'Health & Wellness Platform',
     role: 'Lead frontend',
     org: 'IESoft Technologies',
@@ -220,8 +235,8 @@ export const projects: Project[] = [
     ],
     stack: ['React', 'React Native', 'Redux', 'Node', 'Azure', 'MSSQL', 'GraphQL', 'Docker'],
     previews: [
-      { src: '/assets/projects/health-app.png', label: 'Patient app' },
-      { src: '/assets/projects/health-admin.png', label: 'Clinician view' },
+      { art: 'wellness', label: 'Patient app' },
+      { art: 'clinician', label: 'Clinician view' },
     ],
   },
 ]
@@ -270,7 +285,7 @@ export const skills = [
   {
     group: 'Infra & delivery',
     items: [
-      'Docker', 'GitHub Actions CI/CD', 'Coolify', 'AWS',
+      'Docker', 'GitHub Actions CI/CD', 'Coolify', 'Hostinger VPS', 'AWS',
       'Cloudflare (Workers, R2, Tunnels)', 'k6',
     ],
   },
@@ -293,6 +308,7 @@ export const experience = [
       'GitHub Actions CI/CD · Docker deploys.',
       'AWS (S3, Lambda, Amplify) + Zoho CRM automation.',
       'Mentor junior devs through code review.',
+      'Now also building the microservice backend for the same project in Node.js and GraphQL.',
     ],
   },
   {
@@ -314,8 +330,7 @@ export const experience = [
 ]
 
 export const now = [
-  { k: 'Building', v: 'Ganga Nursary Online → multi-vendor plant e-commerce', note: 'next.js · razorpay · audit logs · live at dev.plantonline.in' },
-  { k: 'Migrating', v: 'Health platform → Next.js 14', note: 'app router · server components · perf passes' },
-  { k: 'Learning', v: 'Multi-agent orchestration patterns', note: 'Claude · MCP · custom tooling per repo' },
-  { k: 'Writing', v: 'Notes on d-auth internals', note: 'passport plugins · RBAC composition' },
+  { k: 'Building', v: 'BookMyDay (BMD24) — decor & event booking marketplace', note: 'sole engineer · nestjs · expo · live at bmd24.com' },
+  { k: 'Backend & DevOps', v: 'An e-commerce marketplace (confidential)', note: 'backend & devops engineer · hostinger · coolify' },
+  { k: 'At IESoft', v: 'Microservice backend for the same project', note: 'node.js · graphql' },
 ]
