@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-v2",
+  "compatibility_date": "2026-12-08",
+  // Build the Vite site before every deploy / versions upload,
+  // so Cloudflare's build works even with no build command set in the dashboard.
+  "build": {
+    "command": "pnpm run build"
+  },
+  // Static site: serve the Vite output, no Worker script needed.
+  "assets": {
+    "directory": "./dist"
+  }
+}
