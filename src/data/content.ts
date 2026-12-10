@@ -234,29 +234,41 @@ export const dAuth = {
   stack: ['Node.js', 'Express', 'Passport.js', 'JWT', 'OAuth 2.0', 'MongoDB', 'RBAC'],
 }
 
+// Logos for these names live in src/components/ui/skill-icon.tsx; names without one show as text.
 export const skills = [
   {
     group: 'Frontend & mobile',
-    items: ['React', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'Redux', 'Nuxt', 'Kotlin'],
+    items: ['React', 'Next.js', 'React Native', 'Expo', 'TypeScript', 'JavaScript (ES6+)', 'Redux', 'Nuxt', 'Kotlin'],
   },
   {
     group: 'Backend',
-    items: ['Node.js', 'Express', 'NestJS', 'TypeORM', 'GraphQL', 'Socket.IO', 'BullMQ'],
-  },
-  {
-    group: 'Data',
-    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
-  },
-  {
-    group: 'Infra & delivery',
     items: [
-      'Docker', 'GitHub Actions CI/CD', 'Coolify', 'Hostinger VPS', 'AWS',
-      'Cloudflare (Workers, R2, Tunnels)', 'k6',
+      'Node.js', 'Express', 'NestJS', 'TypeORM', 'REST APIs', 'GraphQL', 'Socket.IO / WebSockets',
+      'BullMQ', 'JWT', 'OAuth 2.0', 'Python (basic, Flask)',
     ],
   },
   {
+    group: 'Data',
+    items: ['PostgreSQL', 'MySQL', 'MSSQL', 'MongoDB', 'Redis'],
+  },
+  {
+    group: 'DevOps & cloud',
+    items: [
+      'Docker', 'GitHub Actions CI/CD', 'Linux', 'Nginx', 'Coolify', 'Hostinger VPS',
+      'AWS', 'Azure', 'Cloudflare (Workers, R2, Tunnels)',
+    ],
+  },
+  {
+    group: 'Testing & quality',
+    items: ['Jest', 'Integration testing', 'k6 load testing', 'Code review'],
+  },
+  {
     group: 'AI tooling',
-    items: ['Claude', 'Cursor'],
+    items: ['Claude', 'Cursor', 'GitHub Copilot', 'Antigravity', 'LLM API integration'],
+  },
+  {
+    group: 'Ways of working',
+    items: ['Agile / Scrum', 'Jira', 'Confluence', 'Slack', 'Git', 'GitHub', 'VS Code'],
   },
 ]
 
